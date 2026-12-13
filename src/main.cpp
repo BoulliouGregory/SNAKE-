@@ -1,8 +1,12 @@
 #include <SFML/Graphics.hpp>
+#include "./object/grid.hpp"
 
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(200, 200), "SFML works!");
+    int width{25};
+    int height{25};
+    grid grid(width, height);
+    sf::RenderWindow window(sf::VideoMode(30 * width, 30 * height), "SFML works!");
 
     while (window.isOpen())
     {
@@ -14,7 +18,7 @@ int main()
         }
 
         window.clear();
-        window.draw();
+        grid.drawGrid(window);
         window.display();
     }
     return 0;

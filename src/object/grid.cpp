@@ -7,16 +7,33 @@ grid::grid(int x, int y) : width(x), height(y)
     {
         throw std::invalid_argument("t'es nul batard");
     }
-    for (int i{0}; i < height; i++)
+    imageTab.resize(width);
+    for (int i{0}; i < width; i++)
     {
-        for (int j{0}; j < width; j++)
+        imageTab[i].resize(height);
+        for (int j{0}; j < height; j++)
         {
-            sf::RectangleShape fond({120.f, 50.f}); // Taille : 120x50 pixels
-            shape.setPosition({100.f, 150.f});
-            shape.setFillColor(sf::Color::Blue);
-            shape.setOutlineThickness(4.f);
-            shape.setOutlineColor(sf::Color::White);
-            imageTab[j][i] = sf::RectangleShape({tileSize, tileSize});
+            sf::RectangleShape fond({this->tileSize, this->tileSize});
+            fond.setPosition({j * tileSize, i * tileSize});
+            fond.setFillColor(sf::Color::Black);
+            fond.setOutlineThickness(1.f);
+            fond.setOutlineColor(sf::Color::Red);
+            imageTab[i][j] = fond;
+        }
+    }
+}
+
+grid::~grid()
+{
+}
+
+void grid::drawGrid(sf::RenderWindow &window)
+{
+    for (int i = 0; i < this->width; i++)
+    {
+        for (int j = 0; j < this->height; j++)
+        {
+            window.draw(this->imageTab[i][j]);
         }
     }
 }

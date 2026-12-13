@@ -9,7 +9,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(SFML 2.5 COMPONENTS graphics window system audio REQUIRED)
 
 # Récupérer tous les fichiers .cpp dans le dossier src/
-file(GLOB_RECURSE SOURCES "src/*.cpp")
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPEND "src/*.cpp")
 
 # Créer l'exécutable nommé "snake"
 add_executable(snake ${SOURCES})

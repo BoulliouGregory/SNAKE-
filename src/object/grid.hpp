@@ -4,7 +4,7 @@
 class grid
 {
 private:
-    const float tileSize = 50.f;
+    const float tileSize = 30.f;
     int width;
     int height;
     std::vector<std::vector<sf::RectangleShape>> imageTab;
@@ -12,4 +12,5 @@ private:
 public:
     grid(int x, int y);
     ~grid();
+    void drawGrid(sf::RenderWindow &window);
 };
