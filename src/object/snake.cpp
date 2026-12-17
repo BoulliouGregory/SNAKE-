@@ -1,7 +1,9 @@
 #include "snake.hpp"
 
-snake::snake()
+snake::snake(int width, int height)
 {
+    head.x = width / 2;
+    head.y = height / 2;
     for (int i{0}; i < snakeLength; i++)
     {
         snakePositions.push_back({head.x - i, head.y});
@@ -87,3 +89,9 @@ bool snake::collision(int width, int height)
     else
         return false;
 }
+
+int snake::addScore()
+{
+    score = score + 1;
+    return score;
+};

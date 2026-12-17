@@ -10,12 +10,14 @@ private:
     glm::vec2 head{12, 12};
     int snakeLength{5};
     Direction direction{DROITE};
+    int score{0};
 
 public:
-    snake();
+    snake(int width, int height);
     ~snake();
     bool moveSnake(glm::vec2 pommePosition);
     void drawSnake(sf::RenderWindow &window, const float tileSize);
     void setDirection(Direction newDirection);
     bool collision(int width, int height);
+    int addScore();
 };

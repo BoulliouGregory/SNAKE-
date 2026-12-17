@@ -2,15 +2,37 @@
 #include "./object/grid.hpp"
 #include "./object/snake.hpp"
 #include "./object/pomme.hpp"
+#include <iostream>
 
 int main()
 {
     srand(time(nullptr));
     const float tileSize = 30.f;
+    int reponse{0};
     int width{25};
     int height{25};
+    std::cout << "quelle taille de plateau" << std::endl
+              << "1. 15*15" << std::endl
+              << "2. 20*20" << std::endl
+              << "3. 25*25" << std::endl;
+    std::cin >> reponse;
+    if (reponse == 1)
+    {
+        width = 15;
+        height = 15;
+    }
+    else if (reponse == 2)
+    {
+        width = 20;
+        height = 20;
+    }
+    else if (reponse == 3)
+    {
+        width = 25;
+        height = 25;
+    }
     grid grid(width, height, tileSize);
-    snake snake;
+    snake snake(width, height);
     pomme pomme(width, height);
     sf::RenderWindow window(sf::VideoMode(30 * width, 30 * height), "SNAKE");
     sf::Clock clock;
@@ -25,7 +47,7 @@ int main()
                 window.close();
         }
 
-        if (event.type == sf::Event::KeyPressed)
+        if (event.type == sf::Event::KeyPressed) // je comprend pas trop comment ça marche mais ça marche
         {
             if (event.key.code == sf::Keyboard::Up)
             {
@@ -50,9 +72,11 @@ int main()
             if (respawnPomme == true)
             {
                 pomme.apparitionPomme(width, height);
+                snake.addScore();
             }
             if (snake.collision(width, height) == true)
             {
+                std::cout << "score = " << snake.addScore() - 1 << std::endl; //
                 return 0;
             }
             clock.restart();
