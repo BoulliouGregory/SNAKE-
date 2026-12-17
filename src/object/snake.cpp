@@ -11,7 +11,7 @@ snake::~snake()
 {
 }
 
-void snake::moveSnake()
+bool snake::moveSnake(glm::vec2 pommeposition)
 {
     switch (direction)
     {
@@ -31,8 +31,15 @@ void snake::moveSnake()
         snakePositions.insert(snakePositions.begin(), {snakePositions[0].x + 1, snakePositions[0].y});
         break;
     }
-
-    snakePositions.pop_back();
+    if (snakePositions[0] != pommeposition) // pas compris pourquoi je peux pas juste mettre l'include de mma classe pomme dans dans mon hpp et appelé la methode
+    {
+        snakePositions.pop_back();
+        return false;
+    }
+    else
+    {
+        return true;
+    }
 }
 
 void snake::drawSnake(sf::RenderWindow &window, float tileSize)
@@ -58,14 +65,14 @@ void snake::setDirection(Direction newDirection)
 
 bool snake::collision(int width, int height)
 {
-    bool wall;
-    bool body;
+    bool wall{false};
+    bool body{false};
     if (snakePositions[0].x <= 0 || snakePositions[0].x >= width - 1 || snakePositions[0].y <= 0 || snakePositions[0].y >= height - 1)
     {
         wall = true;
     }
 
-    for (int i{1}; i < snakePositions.size(); i++)
+    for (int i{1}; i <= snakePositions.size(); i++)
     {
         if (snakePositions[0] == snakePositions[i])
         {

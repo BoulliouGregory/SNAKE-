@@ -14,7 +14,7 @@ private:
 public:
     snake();
     ~snake();
-    void moveSnake();
+    bool moveSnake(glm::vec2 pommePosition);
     void drawSnake(sf::RenderWindow &window, const float tileSize);
     void setDirection(Direction newDirection);
     bool collision(int width, int height);

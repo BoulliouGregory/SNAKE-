@@ -5,6 +5,7 @@
 
 int main()
 {
+    srand(time(nullptr));
     const float tileSize = 30.f;
     int width{25};
     int height{25};
@@ -23,6 +24,7 @@ int main()
             if (event.type == sf::Event::Closed)
                 window.close();
         }
+
         if (event.type == sf::Event::KeyPressed)
         {
             if (event.key.code == sf::Keyboard::Up)
@@ -44,7 +46,11 @@ int main()
         }
         if (clock.getElapsedTime().asSeconds() >= 0.2f)
         {
-            snake.moveSnake();
+            bool respawnPomme = snake.moveSnake(pomme.getPommesition());
+            if (respawnPomme == true)
+            {
+                pomme.apparitionPomme(width, height);
+            }
             if (snake.collision(width, height) == true)
             {
                 return 0;

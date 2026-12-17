@@ -6,6 +6,10 @@ pomme::pomme(int width, int height)
     apparitionPomme(width, height);
 }
 
+pomme::~pomme()
+{
+}
+
 void pomme::apparitionPomme(int width, int height)
 {
     position.x = 1 + rand() % (width - 2);
