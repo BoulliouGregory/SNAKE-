@@ -13,12 +13,24 @@ grid::grid(int x, int y, float tileSize) : width(x), height(y)
         imageTab[i].resize(height);
         for (int j{0}; j < height; j++)
         {
-            sf::RectangleShape fond({tileSize, tileSize});
-            fond.setPosition({j * tileSize, i * tileSize});
-            fond.setFillColor(sf::Color::Black);
-            fond.setOutlineThickness(1.f);
-            fond.setOutlineColor(sf::Color::Red);
-            imageTab[i][j] = fond;
+            if (i == 0 || i == width - 1 || j == 0 || j == height - 1)
+            {
+                sf::RectangleShape fond({tileSize, tileSize});
+                fond.setPosition({j * tileSize, i * tileSize});
+                fond.setFillColor(sf::Color::Green);
+                fond.setOutlineThickness(1.f);
+                fond.setOutlineColor(sf::Color::Green);
+                imageTab[i][j] = fond;
+            }
+            else
+            {
+                sf::RectangleShape fond({tileSize, tileSize});
+                fond.setPosition({j * tileSize, i * tileSize});
+                fond.setFillColor(sf::Color::Black);
+                fond.setOutlineThickness(1.f);
+                fond.setOutlineColor(sf::Color::Red);
+                imageTab[i][j] = fond;
+            }
         }
     }
 }

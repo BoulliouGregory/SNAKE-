@@ -21,6 +21,25 @@ int main()
             if (event.type == sf::Event::Closed)
                 window.close();
         }
+        if (event.type == sf::Event::KeyPressed)
+        {
+            if (event.key.code == sf::Keyboard::Up)
+            {
+                snake.setDirection(HAUT);
+            }
+            else if (event.key.code == sf::Keyboard::Down)
+            {
+                snake.setDirection(BAS);
+            }
+            else if (event.key.code == sf::Keyboard::Left)
+            {
+                snake.setDirection(GAUCHE);
+            }
+            else if (event.key.code == sf::Keyboard::Right)
+            {
+                snake.setDirection(DROITE);
+            }
+        }
         if (clock.getElapsedTime().asSeconds() >= 0.2f)
         {
             snake.moveSnake();
