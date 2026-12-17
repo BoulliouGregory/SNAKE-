@@ -10,7 +10,7 @@ int main()
     int height{25};
     grid grid(width, height, tileSize);
     snake snake;
-    pomme pomme;
+    pomme pomme(width, height);
     sf::RenderWindow window(sf::VideoMode(30 * width, 30 * height), "SNAKE");
     sf::Clock clock;
 
@@ -54,6 +54,7 @@ int main()
         window.clear();
         grid.drawGrid(window);
         snake.drawSnake(window, tileSize);
+        pomme.drawPomme(window, tileSize);
         window.display();
     }
     return 0;

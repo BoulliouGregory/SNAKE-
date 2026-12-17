@@ -9,6 +9,7 @@ private:
 
 public:
     pomme(int width, int height);
+    ~pomme();
 
     void apparitionPomme(int width, int height);
     void drawPomme(sf::RenderWindow &window, float tileSize);
