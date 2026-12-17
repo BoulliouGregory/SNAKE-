@@ -9,8 +9,12 @@ private:
     std::vector<glm::vec2> snakePositions;
     glm::vec2 head;
     Direction direction;
+    int snakeLength;
 
 public:
-    snake(Direction direction, std::vector<glm::vec2> snakePositions, glm::vec2 head, );
+    snake(Direction direction, std::vector<glm::vec2> snakePositions, glm::vec2 head, int snakeLength);
     ~snake();
+    void moveSnake();
+    void drawSnake(sf::RenderWindow &window, const float tileSize);
+    void setDirection(Direction newDirection);
 };

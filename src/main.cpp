@@ -3,6 +3,7 @@
 
 int main()
 {
+    const float tileSize = 30.f;
     int width{25};
     int height{25};
     grid grid(width, height);
@@ -10,6 +11,7 @@ int main()
 
     while (window.isOpen())
     {
+
         sf::Event event;
         while (window.pollEvent(event))
         {
