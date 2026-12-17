@@ -43,6 +43,10 @@ int main()
         if (clock.getElapsedTime().asSeconds() >= 0.2f)
         {
             snake.moveSnake();
+            if (snake.collision(width, height) == true)
+            {
+                return 0;
+            }
             clock.restart();
         }
         window.clear();

@@ -17,4 +17,5 @@ public:
     void moveSnake();
     void drawSnake(sf::RenderWindow &window, const float tileSize);
     void setDirection(Direction newDirection);
+    bool collision(int width, int height);
 };
