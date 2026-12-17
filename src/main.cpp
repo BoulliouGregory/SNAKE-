@@ -1,6 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include "./object/grid.hpp"
 #include "./object/snake.hpp"
+#include "./object/pomme.hpp"
 
 int main()
 {
@@ -9,7 +10,8 @@ int main()
     int height{25};
     grid grid(width, height, tileSize);
     snake snake;
-    sf::RenderWindow window(sf::VideoMode(30 * width, 30 * height), "SFML works!");
+    pomme pomme;
+    sf::RenderWindow window(sf::VideoMode(30 * width, 30 * height), "SNAKE");
     sf::Clock clock;
 
     while (window.isOpen())
