@@ -16,35 +16,26 @@ snake::~snake()
 
 void snake::moveSnake()
 {
-
-    for (int i = static_cast<int>(snakePositions.size()) - 1; i > 0; i = i - 1)
-    {
-        snakePositions[i] = snakePositions[i - 1];
-    }
-
-    if (!snakePositions.empty())
-    {
-        snakePositions[0] = head;
-    }
-
     switch (direction)
     {
     case HAUT:
-        head.y--;
+        snakePositions.insert(snakePositions.begin(), {snakePositions[0].x, snakePositions[0].y - 1});
         break;
 
     case BAS:
-        head.y++;
+        snakePositions.insert(snakePositions.begin(), {snakePositions[0].x, snakePositions[0].y + 1});
         break;
 
     case GAUCHE:
-        head.x--;
+        snakePositions.insert(snakePositions.begin(), {snakePositions[0].x - 1, snakePositions[0].y});
         break;
 
     case DROITE:
-        head.x++;
+        snakePositions.insert(snakePositions.begin(), {snakePositions[0].x + 1, snakePositions[0].y});
         break;
     }
+
+    snakePositions.pop_back();
 }
 
 void snake::drawSnake(sf::RenderWindow &window, const float tileSize)
