@@ -1,13 +1,16 @@
 #include <SFML/Graphics.hpp>
 #include "./object/grid.hpp"
+#include "./object/snake.hpp"
 
 int main()
 {
     const float tileSize = 30.f;
     int width{25};
     int height{25};
-    grid grid(width, height);
+    grid grid(width, height, tileSize);
+    snake snake;
     sf::RenderWindow window(sf::VideoMode(30 * width, 30 * height), "SFML works!");
+    sf::Clock clock;
 
     while (window.isOpen())
     {
@@ -18,9 +21,14 @@ int main()
             if (event.type == sf::Event::Closed)
                 window.close();
         }
-
+        if (clock.getElapsedTime().asSeconds() >= 0.2f)
+        {
+            snake.moveSnake();
+            clock.restart();
+        }
         window.clear();
         grid.drawGrid(window);
+        snake.drawSnake(window, tileSize);
         window.display();
     }
     return 0;

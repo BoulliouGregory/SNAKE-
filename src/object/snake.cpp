@@ -1,15 +1,12 @@
 #include "snake.hpp"
 
-snake::snake(Direction direction, std::vector<glm::vec2> snakePositions, glm::vec2 head, int snakeLength)
+snake::snake()
 {
-    this->head = head;
-    direction = DROITE;
-    for (int i{0}; i < snakeLength; i = i + 1)
+    for (int i{0}; i < snakeLength; i++)
     {
         snakePositions.push_back({head.x - i, head.y});
     }
 }
-
 snake::~snake()
 {
 }
@@ -38,7 +35,7 @@ void snake::moveSnake()
     snakePositions.pop_back();
 }
 
-void snake::drawSnake(sf::RenderWindow &window, const float tileSize)
+void snake::drawSnake(sf::RenderWindow &window, float tileSize)
 {
     sf::RectangleShape tile({tileSize, tileSize});
 
@@ -52,4 +49,9 @@ void snake::drawSnake(sf::RenderWindow &window, const float tileSize)
 
         window.draw(tile);
     }
+}
+
+void snake::setDirection(Direction newDirection)
+{
+    direction = newDirection;
 }

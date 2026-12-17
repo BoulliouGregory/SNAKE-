@@ -1,11 +1,11 @@
 #include "grid.hpp"
 #include <stdexcept>
 
-grid::grid(int x, int y) : width(x), height(y)
+grid::grid(int x, int y, float tileSize) : width(x), height(y)
 {
     if (width <= 0 || height <= 0)
     {
-        throw std::invalid_argument("t'es nul batard");
+        throw std::invalid_argument("erreur");
     }
     imageTab.resize(width);
     for (int i{0}; i < width; i++)
@@ -13,7 +13,7 @@ grid::grid(int x, int y) : width(x), height(y)
         imageTab[i].resize(height);
         for (int j{0}; j < height; j++)
         {
-            sf::RectangleShape fond({this->tileSize, this->tileSize});
+            sf::RectangleShape fond({tileSize, tileSize});
             fond.setPosition({j * tileSize, i * tileSize});
             fond.setFillColor(sf::Color::Black);
             fond.setOutlineThickness(1.f);

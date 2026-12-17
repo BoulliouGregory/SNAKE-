@@ -9,7 +9,7 @@ private:
     std::vector<std::vector<sf::RectangleShape>> imageTab;
 
 public:
-    grid(int x, int y);
+    grid(int x, int y, float tileSize);
     ~grid();
     void drawGrid(sf::RenderWindow &window);
 };

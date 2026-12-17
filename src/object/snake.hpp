@@ -7,12 +7,12 @@ class snake
 {
 private:
     std::vector<glm::vec2> snakePositions;
-    glm::vec2 head;
-    Direction direction;
-    int snakeLength;
+    glm::vec2 head{12, 12};
+    int snakeLength{5};
+    Direction direction{DROITE};
 
 public:
-    snake(Direction direction, std::vector<glm::vec2> snakePositions, glm::vec2 head, int snakeLength);
+    snake();
     ~snake();
     void moveSnake();
     void drawSnake(sf::RenderWindow &window, const float tileSize);
